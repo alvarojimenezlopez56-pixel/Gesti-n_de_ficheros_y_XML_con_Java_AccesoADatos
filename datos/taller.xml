@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<taller fecha="2026-11-23">
+    <vehiculo id="1">
+        <matricula>1234-BBB</matricula>
+        <modelo>Seat León 1.9 TDI</modelo>
+        <coste moneda="EUR">185.50</coste>
+        <kilometros>145000</kilometros>
+    </vehiculo>
+    <vehiculo id="2">
+        <matricula>5678-FGT</matricula>
+        <modelo>Ford Focus 1.5 TDCi</modelo>
+        <coste moneda="EUR">420.00</coste>
+        <kilometros>89000</kilometros>
+    </vehiculo>
+    <vehiculo id="3">
+        <matricula>9012-HJK</matricula>
+        <modelo>Renault Megane Sport</modelo>
+        <coste moneda="EUR">650.00</coste>
+        <kilometros>210000</kilometros>
+    </vehiculo>
+    <vehiculo id="4">
+        <matricula>3456-KLM</matricula>
+        <modelo>Toyota Yaris Hybrid</modelo>
+        <coste moneda="EUR">0.00</coste>
+        <kilometros>32000</kilometros>
+    </vehiculo>
+    <vehiculo id="5">
+        <matricula>7890-NPQ</matricula>
+        <modelo>Mercedes-Benz C220 &amp; AMG Line</modelo>
+        <coste moneda="EUR">890.75</coste>
+        <kilometros>115000</kilometros>
+    </vehiculo>
+    <vehiculo id="6">
+        <matricula>2345-RST</matricula>
+        <modelo>Peugeot 308 PureTech</modelo>
+        <coste moneda="EUR">245.30</coste>
+        <kilometros>67000</kilometros>
+    </vehiculo>
+</taller>

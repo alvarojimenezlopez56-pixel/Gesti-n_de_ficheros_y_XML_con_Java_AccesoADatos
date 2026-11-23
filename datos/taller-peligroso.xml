@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE taller [
+    <!ENTITY xxe SYSTEM "file:///c:/windows/win.ini">
+]>
+<taller fecha="2026-11-23">
+    <vehiculo id="1">
+        <matricula>1234-BBB</matricula>
+        <modelo>&xxe;</modelo>
+        <coste moneda="EUR">185.50</coste>
+        <kilometros>145000</kilometros>
+    </vehiculo>
+</taller>

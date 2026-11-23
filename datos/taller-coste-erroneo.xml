@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<taller fecha="2026-11-23">
+    <vehiculo id="1">
+        <matricula>1234-BBB</matricula>
+        <modelo>Seat León 1.9 TDI</modelo>
+        <!-- Texto en lugar de número para provocar NumberFormatException -->
+        <coste moneda="EUR">gratis</coste>
+        <kilometros>145000</kilometros>
+    </vehiculo>
+</taller>

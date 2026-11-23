@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<taller fecha="2026-11-23">
+    <vehiculo id="1">
+        <matricula>1234-BBB</matricula>
+        <!-- Falta la etiqueta de cierre en modelo para provocar SAXParseException -->
+        <modelo>Seat León 1.9 TDI
+        <coste moneda="EUR">185.50</coste>
+        <kilometros>145000</kilometros>
+    </vehiculo>
+</taller>
