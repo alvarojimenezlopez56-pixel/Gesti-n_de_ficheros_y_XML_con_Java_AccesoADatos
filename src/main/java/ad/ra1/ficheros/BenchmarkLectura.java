@@ -12,8 +12,9 @@ import java.util.List;
 import java.util.Scanner;
 
 /**
- * Comparativa orientativa del rendimiento de lectura en ficheros de texto (Criterio b).
- * Mide la velocidad de cuatro métodos comunes sobre un fichero con miles de líneas.
+ * Comparativa orientativa del rendimiento de lectura en ficheros de texto.
+ * Mide la velocidad de cuatro métodos comunes sobre un fichero con miles de
+ * líneas.
  */
 public final class BenchmarkLectura {
 
@@ -26,7 +27,8 @@ public final class BenchmarkLectura {
     }
 
     /**
-     * Crea un fichero temporal con {@code lineas} registros, mide cada forma 5 veces y muestra la mediana.
+     * Crea un fichero temporal con {@code lineas} registros, mide cada forma 5
+     * veces y muestra la mediana.
      *
      * @param lineas número de líneas de prueba a generar
      * @param salida flujo de impresión donde mostrar la comparativa
@@ -48,7 +50,8 @@ public final class BenchmarkLectura {
                 return n;
             });
 
-            medir(salida, "Files.readAllLines (todo a memoria)", fichero, f -> Files.readAllLines(f, StandardCharsets.UTF_8).size());
+            medir(salida, "Files.readAllLines (todo a memoria)", fichero,
+                    f -> Files.readAllLines(f, StandardCharsets.UTF_8).size());
 
             medir(salida, "Files.lines (stream)", fichero, f -> {
                 try (var flujo = Files.lines(f, StandardCharsets.UTF_8)) {

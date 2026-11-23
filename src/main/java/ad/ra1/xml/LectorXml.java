@@ -27,8 +27,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Recuperación de información desde ficheros XML (Criterio c).
- * Implementa lectura mediante las tres tecnologías principales de Java (DOM, SAX y StAX)
+ * Recuperación de información desde ficheros XML.
+ * Implementa lectura mediante las tres tecnologías principales de Java (DOM,
+ * SAX y StAX)
  * y consultas estructuradas con XPath.
  */
 public class LectorXml {
@@ -40,8 +41,8 @@ public class LectorXml {
      *
      * @param fichero ruta del XML
      * @return lista de vehículos cargados
-     * @throws IOException error de lectura
-     * @throws SAXException error de sintaxis XML
+     * @throws IOException                  error de lectura
+     * @throws SAXException                 error de sintaxis XML
      * @throws ParserConfigurationException error de parser
      */
     public List<Vehiculo> leerConDom(Path fichero) throws IOException, SAXException, ParserConfigurationException {
@@ -80,8 +81,8 @@ public class LectorXml {
      *
      * @param fichero ruta del archivo XML
      * @return lista de vehículos reconstruidos por eventos
-     * @throws IOException error de lectura
-     * @throws SAXException error de sintaxis XML
+     * @throws IOException                  error de lectura
+     * @throws SAXException                 error de sintaxis XML
      * @throws ParserConfigurationException fallo de configuración
      */
     public List<Vehiculo> leerConSax(Path fichero) throws IOException, SAXException, ParserConfigurationException {
@@ -128,7 +129,8 @@ public class LectorXml {
                 case "coste" -> coste = new BigDecimal(contenido);
                 case "kilometros" -> kilometros = Integer.parseInt(contenido);
                 case "vehiculo" -> vehiculos.add(new Vehiculo(id, matricula, modelo, coste, kilometros));
-                default -> { /* elementos de nivel superior se ignoran */ }
+                default -> {
+                    /* elementos de nivel superior se ignoran */ }
             }
         }
     }
@@ -140,7 +142,7 @@ public class LectorXml {
      *
      * @param fichero ruta del XML
      * @return lista de vehículos parseados
-     * @throws IOException error de lectura
+     * @throws IOException        error de lectura
      * @throws XMLStreamException error de procesamiento de flujo XML
      */
     public List<Vehiculo> leerConStax(Path fichero) throws IOException, XMLStreamException {
@@ -169,7 +171,8 @@ public class LectorXml {
                             case "modelo" -> modelo = lector.getElementText().trim();
                             case "coste" -> coste = new BigDecimal(lector.getElementText().trim());
                             case "kilometros" -> km = Integer.parseInt(lector.getElementText().trim());
-                            default -> { }
+                            default -> {
+                            }
                         }
                     } else if (evento == XMLStreamConstants.END_ELEMENT && "vehiculo".equals(lector.getLocalName())) {
                         vehiculos.add(new Vehiculo(id, matricula, modelo, coste, km));
@@ -198,10 +201,11 @@ public class LectorXml {
     }
 
     /**
-     * Busca un vehículo por su atributo {@code id} usando una consulta XPath por atributo.
+     * Busca un vehículo por su atributo {@code id} usando una consulta XPath por
+     * atributo.
      *
      * @param fichero ruta del archivo
-     * @param id identificador a buscar
+     * @param id      identificador a buscar
      * @return el vehículo encontrado o null si no existe
      * @throws Exception si falla el parsing o XPath
      */
@@ -214,9 +218,10 @@ public class LectorXml {
     }
 
     /**
-     * Filtra vehículos cuyo coste de reparación supere un importe mínimo usando variable XPath parametrizada ($min).
+     * Filtra vehículos cuyo coste de reparación supere un importe mínimo usando
+     * variable XPath parametrizada ($min).
      *
-     * @param fichero archivo XML
+     * @param fichero     archivo XML
      * @param costeMinimo valor mínimo de coste
      * @return lista de vehículos que cumplen la condición
      * @throws Exception si falla la ejecución XPath
@@ -226,7 +231,8 @@ public class LectorXml {
         XPath xpath = XmlSeguro.fabricaXPath().newXPath();
         xpath.setXPathVariableResolver(qName -> "min".equals(qName.getLocalPart()) ? costeMinimo.doubleValue() : null);
 
-        NodeList nodos = (NodeList) xpath.evaluate("/taller/vehiculo[number(coste) > $min]", doc, XPathConstants.NODESET);
+        NodeList nodos = (NodeList) xpath.evaluate("/taller/vehiculo[number(coste) > $min]", doc,
+                XPathConstants.NODESET);
         List<Vehiculo> resultado = new ArrayList<>();
         for (int i = 0; i < nodos.getLength(); i++) {
             resultado.add(aVehiculo((Element) nodos.item(i)));

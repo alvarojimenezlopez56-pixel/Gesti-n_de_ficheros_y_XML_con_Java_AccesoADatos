@@ -1,7 +1,7 @@
 package ad.ra1.servicio;
 
 /**
- * Excepción propia del dominio del taller mecánico (Criterio f).
+ * Excepción propia del dominio del taller mecánico.
  * Contiene un mensaje claro y comprensible para el usuario final,
  * preservando la causa técnica original accesible mediante {@link #getCause()}
  * para su diagnóstico en los logs.
@@ -20,10 +20,11 @@ public class TallerException extends Exception {
     }
 
     /**
-     * Construye la excepción con un mensaje de usuario y la causa técnica subyacente encadenada.
+     * Construye la excepción con un mensaje de usuario y la causa técnica
+     * subyacente encadenada.
      *
      * @param mensaje texto informativo
-     * @param causa excepción original capturada
+     * @param causa   excepción original capturada
      */
     public TallerException(String mensaje, Throwable causa) {
         super(mensaje, causa);

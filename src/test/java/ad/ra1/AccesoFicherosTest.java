@@ -14,7 +14,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Pruebas unitarias para AccesoFicheros (Criterio b).
+ * Pruebas unitarias para AccesoFicheros.
  */
 class AccesoFicherosTest {
 

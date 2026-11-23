@@ -20,11 +20,14 @@ import java.nio.file.Path;
 import java.util.List;
 
 /**
- * Conversión de ficheros XML a otros formatos habituales (Criterio e):
+ * Conversión de ficheros XML a otros formatos habituales:
  * <ul>
- *   <li><b>XML a HTML y XML a CSV:</b> aplicando hojas de transformación XSLT 1.0 del JDK.</li>
- *   <li><b>XML a JSON:</b> leyendo el XML con StAX y generando la estructura JSON directamente
- *       en Java con escapado manual seguro de caracteres especiales sin requerir dependencias externas.</li>
+ * <li><b>XML a HTML y XML a CSV:</b> aplicando hojas de transformación XSLT 1.0
+ * del JDK.</li>
+ * <li><b>XML a JSON:</b> leyendo el XML con StAX y generando la estructura JSON
+ * directamente
+ * en Java con escapado manual seguro de caracteres especiales sin requerir
+ * dependencias externas.</li>
  * </ul>
  */
 public class ConversorXml {
@@ -32,15 +35,16 @@ public class ConversorXml {
     private final GestorFicheros gestor = new GestorFicheros();
 
     /**
-     * Transforma un archivo XML aplicando una hoja XSLT y guarda el resultado de manera atómica.
+     * Transforma un archivo XML aplicando una hoja XSLT y guarda el resultado de
+     * manera atómica.
      *
-     * @param xml ruta del XML de origen
-     * @param hoja ruta de la plantilla XSLT (.xsl)
+     * @param xml     ruta del XML de origen
+     * @param hoja    ruta de la plantilla XSLT (.xsl)
      * @param destino ruta del fichero resultante
-     * @throws IOException fallo de lectura o escritura
-     * @throws SAXException error de parsing XML
+     * @throws IOException                  fallo de lectura o escritura
+     * @throws SAXException                 error de parsing XML
      * @throws ParserConfigurationException error de configuración DOM
-     * @throws TransformerException error durante la transformación XSLT
+     * @throws TransformerException         error durante la transformación XSLT
      */
     public void transformar(Path xml, Path hoja, Path destino)
             throws IOException, SAXException, ParserConfigurationException, TransformerException {
@@ -61,9 +65,9 @@ public class ConversorXml {
     /**
      * Convierte el XML de vehículos a formato JSON usando StAX para leer los datos.
      *
-     * @param xml archivo XML de origen
+     * @param xml     archivo XML de origen
      * @param destino archivo JSON resultante
-     * @throws IOException error de E/S
+     * @throws IOException        error de E/S
      * @throws XMLStreamException error de lectura StAX
      */
     public void aJson(Path xml, Path destino) throws IOException, XMLStreamException {
@@ -104,7 +108,8 @@ public class ConversorXml {
     }
 
     /**
-     * Escapa caracteres especiales (comillas, barras invertidas, saltos de línea y control)
+     * Escapa caracteres especiales (comillas, barras invertidas, saltos de línea y
+     * control)
      * para asegurar que el JSON generado sea 100% válido sintácticamente.
      *
      * @param texto texto original

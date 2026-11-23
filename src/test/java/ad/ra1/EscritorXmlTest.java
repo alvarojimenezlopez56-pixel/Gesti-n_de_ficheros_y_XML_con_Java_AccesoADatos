@@ -15,7 +15,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Pruebas unitarias para EscritorXml (Criterio d).
+ * Pruebas unitarias para EscritorXml.
  */
 class EscritorXmlTest {
 

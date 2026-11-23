@@ -20,9 +20,11 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 /**
- * Fábricas seguras de analizadores y transformadores XML (Criterios c, d y e).
- * Configuran las herramientas para deshabilitar declaraciones {@code DOCTYPE} y entidades externas,
- * bloqueando de raíz vulnerabilidades de inyección XML y ataques <b>XXE</b> (XML External Entity).
+ * Fábricas seguras de analizadores y transformadores XML.
+ * Configuran las herramientas para deshabilitar declaraciones {@code DOCTYPE} y
+ * entidades externas,
+ * bloqueando de raíz vulnerabilidades de inyección XML y ataques <b>XXE</b>
+ * (XML External Entity).
  */
 public final class XmlSeguro {
 
@@ -49,7 +51,7 @@ public final class XmlSeguro {
      *
      * @return factoría segura {@link SAXParserFactory}
      * @throws ParserConfigurationException error de configuración del parser
-     * @throws SAXException error de configuración SAX
+     * @throws SAXException                 error de configuración SAX
      */
     public static SAXParserFactory fabricaSax() throws ParserConfigurationException, SAXException {
         SAXParserFactory f = SAXParserFactory.newInstance();
@@ -74,7 +76,8 @@ public final class XmlSeguro {
      * Factoría de transformaciones XSLT sin acceso a hojas de estilo o DTD remotos.
      *
      * @return factoría {@link TransformerFactory}
-     * @throws TransformerConfigurationException si no se pueden fijar los parámetros
+     * @throws TransformerConfigurationException si no se pueden fijar los
+     *                                           parámetros
      */
     public static TransformerFactory fabricaTransformer() throws TransformerConfigurationException {
         TransformerFactory f = TransformerFactory.newInstance();
@@ -97,12 +100,13 @@ public final class XmlSeguro {
     }
 
     /**
-     * Parsea un fichero XML y genera su árbol DOM completo aplicando validación segura.
+     * Parsea un fichero XML y genera su árbol DOM completo aplicando validación
+     * segura.
      *
      * @param fichero ruta del archivo XML a parsear
      * @return documento DOM parseado
-     * @throws IOException error de lectura
-     * @throws SAXException error de sintaxis XML o DTD no permitido
+     * @throws IOException                  error de lectura
+     * @throws SAXException                 error de sintaxis XML o DTD no permitido
      * @throws ParserConfigurationException error de parser
      */
     public static Document parsearDom(Path fichero) throws IOException, SAXException, ParserConfigurationException {

@@ -16,8 +16,10 @@ import java.util.List;
 import java.util.stream.Stream;
 
 /**
- * Operaciones de gestión de ficheros y directorios basadas en {@code java.nio.file} (Criterio a).
- * Proporciona métodos para crear, copiar, mover, listar, buscar y borrar recursos de forma segura,
+ * Operaciones de gestión de ficheros y directorios basadas en
+ * {@code java.nio.file}.
+ * Proporciona métodos para crear, copiar, mover, listar, buscar y borrar
+ * recursos de forma segura,
  * previniendo además vulnerabilidades como el "path traversal".
  */
 public final class GestorFicheros {
@@ -39,7 +41,7 @@ public final class GestorFicheros {
      * @param fichero ruta del fichero a crear
      * @return la ruta del fichero creado
      * @throws java.nio.file.FileAlreadyExistsException si el fichero ya existe
-     * @throws IOException si ocurre un error de E/S
+     * @throws IOException                              si ocurre un error de E/S
      */
     public Path crearFichero(Path fichero) throws IOException {
         Path padre = fichero.toAbsolutePath().getParent();
@@ -52,12 +54,14 @@ public final class GestorFicheros {
     /**
      * Copia un fichero desde el origen al destino.
      *
-     * @param origen ruta del fichero a copiar
-     * @param destino ruta donde se guardará la copia
-     * @param sobrescribir si es {@code false} y el destino ya existe, no pisa el fichero
+     * @param origen       ruta del fichero a copiar
+     * @param destino      ruta donde se guardará la copia
+     * @param sobrescribir si es {@code false} y el destino ya existe, no pisa el
+     *                     fichero
      * @return la ruta de destino copiada
-     * @throws java.nio.file.FileAlreadyExistsException si el destino existe y sobrescribir es false
-     * @throws IOException si ocurre un error de E/S
+     * @throws java.nio.file.FileAlreadyExistsException si el destino existe y
+     *                                                  sobrescribir es false
+     * @throws IOException                              si ocurre un error de E/S
      */
     public Path copiar(Path origen, Path destino, boolean sobrescribir) throws IOException {
         if (sobrescribir) {
@@ -69,8 +73,8 @@ public final class GestorFicheros {
     /**
      * Mueve o renombra un fichero o directorio.
      *
-     * @param origen ruta origen
-     * @param destino ruta destino
+     * @param origen       ruta origen
+     * @param destino      ruta destino
      * @param sobrescribir si debe reemplazar el destino existente
      * @return la ruta final resultante
      * @throws IOException si falla la operación de movimiento
@@ -87,15 +91,17 @@ public final class GestorFicheros {
      *
      * @param ruta ruta a eliminar
      * @return {@code true} si existía y se eliminó, {@code false} si no existía
-     * @throws java.nio.file.DirectoryNotEmptyException si es un directorio con archivos dentro
-     * @throws IOException si ocurre un fallo de acceso
+     * @throws java.nio.file.DirectoryNotEmptyException si es un directorio con
+     *                                                  archivos dentro
+     * @throws IOException                              si ocurre un fallo de acceso
      */
     public boolean eliminar(Path ruta) throws IOException {
         return Files.deleteIfExists(ruta);
     }
 
     /**
-     * Elimina un árbol completo de directorios y ficheros recursivamente sin enviar a papelera.
+     * Elimina un árbol completo de directorios y ficheros recursivamente sin enviar
+     * a papelera.
      *
      * @param raiz directorio base a eliminar
      * @throws IOException si ocurre algún fallo durante el recorrido
@@ -123,7 +129,8 @@ public final class GestorFicheros {
     }
 
     /**
-     * Lista los elementos contenidos directamente dentro de un directorio, ordenados alfabéticamente.
+     * Lista los elementos contenidos directamente dentro de un directorio,
+     * ordenados alfabéticamente.
      *
      * @param directorio ruta del directorio a listar
      * @return lista inmutable de rutas hijas
@@ -136,7 +143,8 @@ public final class GestorFicheros {
     }
 
     /**
-     * Busca ficheros de forma recursiva aplicando un patrón glob (por ejemplo, "*.xml").
+     * Busca ficheros de forma recursiva aplicando un patrón glob (por ejemplo,
+     * "*.xml").
      *
      * @param directorio directorio donde iniciar la búsqueda
      * @param patronGlob patrón glob de coincidencia
@@ -162,7 +170,8 @@ public final class GestorFicheros {
      */
     public String describir(Path ruta) throws IOException {
         BasicFileAttributes attrs = Files.readAttributes(ruta, BasicFileAttributes.class);
-        LocalDateTime modificacion = LocalDateTime.ofInstant(attrs.lastModifiedTime().toInstant(), ZoneId.systemDefault());
+        LocalDateTime modificacion = LocalDateTime.ofInstant(attrs.lastModifiedTime().toInstant(),
+                ZoneId.systemDefault());
         return String.format("%s (%d bytes, modificado %s, legible=%b, escribible=%b)",
                 ruta.getFileName(), attrs.size(), modificacion, Files.isReadable(ruta), Files.isWritable(ruta));
     }
@@ -192,12 +201,14 @@ public final class GestorFicheros {
     }
 
     /**
-     * Resuelve una ruta relativa dentro de una base, impidiendo ataques de "path traversal" (p. ej. "../../").
+     * Resuelve una ruta relativa dentro de una base, impidiendo ataques de "path
+     * traversal" (p. ej. "../../").
      *
-     * @param base carpeta base permitida
+     * @param base     carpeta base permitida
      * @param relativa ruta relativa aportada
      * @return ruta normalizada y validada
-     * @throws IllegalArgumentException si la ruta calculada intenta salir del directorio base
+     * @throws IllegalArgumentException si la ruta calculada intenta salir del
+     *                                  directorio base
      */
     public Path resolverSeguro(Path base, String relativa) {
         Path baseNormal = base.toAbsolutePath().normalize();
@@ -209,7 +220,8 @@ public final class GestorFicheros {
     }
 
     /**
-     * Crea un fichero temporal en el mismo directorio donde se alojará el destino final.
+     * Crea un fichero temporal en el mismo directorio donde se alojará el destino
+     * final.
      *
      * @param destino ruta objetivo donde eventualmente se moverá
      * @return ruta del fichero temporal creado
@@ -224,10 +236,11 @@ public final class GestorFicheros {
     }
 
     /**
-     * Sustituye el fichero destino por el temporal de forma atómica para prevenir corrupción de datos.
+     * Sustituye el fichero destino por el temporal de forma atómica para prevenir
+     * corrupción de datos.
      *
      * @param temporal archivo temporal ya escrito
-     * @param destino archivo definitivo
+     * @param destino  archivo definitivo
      * @throws IOException si la sustitución no puede llevarse a cabo
      */
     public void reemplazar(Path temporal, Path destino) throws IOException {

@@ -24,11 +24,18 @@ import java.time.LocalDate;
 import java.util.List;
 
 /**
- * Almacenamiento y modificación de ficheros XML (Criterio d).
- * <p>Regla de oro: <b>nunca construir XML concatenando cadenas</b>; se utilizan las API del JDK
- * para que los caracteres especiales ({@code & < > "}) se escapen automáticamente.</p>
- * <p>Todas las escrituras se realizan sobre un fichero temporal y luego se realiza un reemplazo
- * atómico para evitar archivos a medio escribir.</p>
+ * Almacenamiento y modificación de ficheros XML.
+ * <p>
+ * Regla de oro: <b>nunca construir XML concatenando cadenas</b>; se utilizan
+ * las API del JDK
+ * para que los caracteres especiales ({@code & < > "}) se escapen
+ * automáticamente.
+ * </p>
+ * <p>
+ * Todas las escrituras se realizan sobre un fichero temporal y luego se realiza
+ * un reemplazo
+ * atómico para evitar archivos a medio escribir.
+ * </p>
  */
 public class EscritorXml {
 
@@ -37,14 +44,15 @@ public class EscritorXml {
     // ================================================================ DOM
 
     /**
-     * Escribe un documento XML completo a partir de una lista de vehículos usando DOM y un Transformer.
+     * Escribe un documento XML completo a partir de una lista de vehículos usando
+     * DOM y un Transformer.
      *
-     * @param destino ruta del fichero resultante
-     * @param fecha fecha del registro del taller
+     * @param destino   ruta del fichero resultante
+     * @param fecha     fecha del registro del taller
      * @param vehiculos lista de vehículos a guardar
-     * @throws IOException error de E/S
+     * @throws IOException                  error de E/S
      * @throws ParserConfigurationException fallo del constructor DOM
-     * @throws TransformerException error al volcar el árbol a fichero
+     * @throws TransformerException         error al volcar el árbol a fichero
      */
     public void escribirConDom(Path destino, LocalDate fecha, List<Vehiculo> vehiculos)
             throws IOException, ParserConfigurationException, TransformerException {
@@ -63,12 +71,12 @@ public class EscritorXml {
      * Añade un nuevo vehículo a un XML ya existente mediante DOM.
      *
      * @param fichero archivo XML a modificar
-     * @param nuevo vehículo a añadir
-     * @throws IOException fallo de lectura o escritura
-     * @throws SAXException error de parseo
+     * @param nuevo   vehículo a añadir
+     * @throws IOException                  fallo de lectura o escritura
+     * @throws SAXException                 error de parseo
      * @throws ParserConfigurationException error de configuración
-     * @throws TransformerException error al guardar
-     * @throws IllegalArgumentException si ya existe un vehículo con el mismo ID
+     * @throws TransformerException         error al guardar
+     * @throws IllegalArgumentException     si ya existe un vehículo con el mismo ID
      */
     public void anadirVehiculo(Path fichero, Vehiculo nuevo)
             throws IOException, SAXException, ParserConfigurationException, TransformerException {
@@ -83,14 +91,14 @@ public class EscritorXml {
     /**
      * Modifica el kilometraje de un vehículo existente.
      *
-     * @param fichero archivo XML
-     * @param id identificador del vehículo
+     * @param fichero  archivo XML
+     * @param id       identificador del vehículo
      * @param nuevosKm nuevo valor de kilómetros
      * @return {@code true} si se actualizó, {@code false} si no se encontró el ID
-     * @throws IOException fallo de E/S
-     * @throws SAXException error XML
+     * @throws IOException                  fallo de E/S
+     * @throws SAXException                 error XML
      * @throws ParserConfigurationException error DOM
-     * @throws TransformerException error de transformación
+     * @throws TransformerException         error de transformación
      */
     public boolean actualizarKilometros(Path fichero, int id, int nuevosKm)
             throws IOException, SAXException, ParserConfigurationException, TransformerException {
@@ -111,12 +119,12 @@ public class EscritorXml {
      * Elimina un vehículo por ID del XML.
      *
      * @param fichero ruta del XML
-     * @param id identificador a borrar
+     * @param id      identificador a borrar
      * @return {@code true} si existía y se eliminó, {@code false} si no existía
-     * @throws IOException error de E/S
-     * @throws SAXException error XML
+     * @throws IOException                  error de E/S
+     * @throws SAXException                 error XML
      * @throws ParserConfigurationException error DOM
-     * @throws TransformerException error al guardar
+     * @throws TransformerException         error al guardar
      */
     public boolean eliminarVehiculo(Path fichero, int id)
             throws IOException, SAXException, ParserConfigurationException, TransformerException {
@@ -133,12 +141,13 @@ public class EscritorXml {
     // ================================================================ StAX
 
     /**
-     * Genera un fichero XML escribiendo etiqueta a etiqueta con StAX ("pull/push stream").
+     * Genera un fichero XML escribiendo etiqueta a etiqueta con StAX ("pull/push
+     * stream").
      *
-     * @param destino ruta del archivo a crear
-     * @param fecha fecha del taller
+     * @param destino   ruta del archivo a crear
+     * @param fecha     fecha del taller
      * @param vehiculos lista de vehículos a escribir
-     * @throws IOException error al crear archivo
+     * @throws IOException        error al crear archivo
      * @throws XMLStreamException error de escritura de flujo XML
      */
     public void escribirConStax(Path destino, LocalDate fecha, List<Vehiculo> vehiculos)
@@ -192,7 +201,8 @@ public class EscritorXml {
         w.writeEndElement();
     }
 
-    // ================================================================ UTILIDADES DOM
+    // ================================================================ UTILIDADES
+    // DOM
 
     private Element crearElemento(Document doc, Vehiculo v) {
         Element el = doc.createElement("vehiculo");

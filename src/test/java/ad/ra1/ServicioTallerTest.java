@@ -14,7 +14,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Pruebas unitarias para ServicioTaller (Criterio f).
+ * Pruebas unitarias para ServicioTaller.
  */
 class ServicioTallerTest {
 
@@ -22,39 +22,38 @@ class ServicioTallerTest {
 
     @Test
     void cargarLanzaTallerExceptionSiFicheroNoExiste() {
-        TallerException e = assertThrows(TallerException.class, () ->
-                servicio.cargar(Path.of("datos", "inexistente.xml"), Metodo.DOM));
+        TallerException e = assertThrows(TallerException.class,
+                () -> servicio.cargar(Path.of("datos", "inexistente.xml"), Metodo.DOM));
         assertTrue(e.getMessage().contains("No existe el fichero"));
         assertNotNull(e.getCause());
     }
 
     @Test
     void cargarLanzaTallerExceptionSiXmlMalformado() {
-        TallerException e = assertThrows(TallerException.class, () ->
-                servicio.cargar(Path.of("datos", "taller-malformado.xml"), Metodo.DOM));
+        TallerException e = assertThrows(TallerException.class,
+                () -> servicio.cargar(Path.of("datos", "taller-malformado.xml"), Metodo.DOM));
         assertTrue(e.getMessage().contains("no está bien formado"));
         assertNotNull(e.getCause());
     }
 
     @Test
     void cargarLanzaTallerExceptionSiDoctypePresente() {
-        TallerException e = assertThrows(TallerException.class, () ->
-                servicio.cargar(Path.of("datos", "taller-peligroso.xml"), Metodo.DOM));
+        TallerException e = assertThrows(TallerException.class,
+                () -> servicio.cargar(Path.of("datos", "taller-peligroso.xml"), Metodo.DOM));
         assertTrue(e.getMessage().contains("no está permitido"));
     }
 
     @Test
     void cargarLanzaTallerExceptionSiCosteErroneo() {
-        TallerException e = assertThrows(TallerException.class, () ->
-                servicio.cargar(Path.of("datos", "taller-coste-erroneo.xml"), Metodo.DOM));
+        TallerException e = assertThrows(TallerException.class,
+                () -> servicio.cargar(Path.of("datos", "taller-coste-erroneo.xml"), Metodo.DOM));
         assertTrue(e.getMessage().contains("número con formato incorrecto"));
     }
 
     @Test
     void mensajeAlUsuarioNoRevelaRutasCompletas() {
         Path rutaLarga = Path.of("C:", "usuarios", "secreto", "carpeta", "taller.xml");
-        TallerException e = assertThrows(TallerException.class, () ->
-                servicio.cargar(rutaLarga, Metodo.DOM));
+        TallerException e = assertThrows(TallerException.class, () -> servicio.cargar(rutaLarga, Metodo.DOM));
         // Debe contener solo «taller.xml», nunca «secreto» o la ruta completa
         assertTrue(e.getMessage().contains("«taller.xml»"));
         assertFalse(e.getMessage().contains("secreto"));

@@ -13,7 +13,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Pruebas unitarias para ConversorXml (Criterio e).
+ * Pruebas unitarias para ConversorXml.
  */
 class ConversorXmlTest {
 

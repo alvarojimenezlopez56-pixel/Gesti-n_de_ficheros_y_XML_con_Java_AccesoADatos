@@ -19,8 +19,9 @@ import java.util.List;
 import java.util.Scanner;
 
 /**
- * Aplicación de consola y menú interactivo de demostración (Criterios a - f).
- * Permite ejecutar de forma guiada cada criterio del RA1 sobre el dominio del Taller Mecánico.
+ * Aplicación de consola y menú interactivo de demostración.
+ * Permite ejecutar de forma guiada cada criterio del RA1 sobre el dominio del
+ * Taller Mecánico.
  */
 public class Main {
 
@@ -182,7 +183,8 @@ public class Main {
         System.out.println("Fecha en XML (/taller/@fecha): " + fecha);
 
         Vehiculo vId3 = lectorXml.buscarPorIdXPath(TALLER_XML, 3);
-        System.out.println("Vehículo con ID=3 (XPath atributo): " + (vId3 != null ? vId3.matricula() + " - " + vId3.modelo() : "No hallado"));
+        System.out.println("Vehículo con ID=3 (XPath atributo): "
+                + (vId3 != null ? vId3.matricula() + " - " + vId3.modelo() : "No hallado"));
 
         BigDecimal umbral = new BigDecimal("400.00");
         List<Vehiculo> costosos = lectorXml.filtrarPorCosteMinimo(TALLER_XML, umbral);
@@ -250,25 +252,24 @@ public class Main {
     private static void demoExcepciones() {
         System.out.println("\n================ PRUEBA DE CASOS DE ERROR CONTROLADOS ================");
 
-        probarError("1. Fichero inexistente", () ->
-                servicio.cargar(DATOS.resolve("fichero-fantasma.xml"), Metodo.DOM));
+        probarError("1. Fichero inexistente", () -> servicio.cargar(DATOS.resolve("fichero-fantasma.xml"), Metodo.DOM));
 
-        probarError("2. XML mal formado (etiqueta sin cerrar)", () ->
-                servicio.cargar(DATOS.resolve("taller-malformado.xml"), Metodo.DOM));
+        probarError("2. XML mal formado (etiqueta sin cerrar)",
+                () -> servicio.cargar(DATOS.resolve("taller-malformado.xml"), Metodo.DOM));
 
-        probarError("3. Inyección XML / Ataque XXE (DOCTYPE no permitido)", () ->
-                servicio.cargar(DATOS.resolve("taller-peligroso.xml"), Metodo.DOM));
+        probarError("3. Inyección XML / Ataque XXE (DOCTYPE no permitido)",
+                () -> servicio.cargar(DATOS.resolve("taller-peligroso.xml"), Metodo.DOM));
 
-        probarError("4. Coste no numérico (formato inválido)", () ->
-                servicio.cargar(DATOS.resolve("taller-coste-erroneo.xml"), Metodo.DOM));
+        probarError("4. Coste no numérico (formato inválido)",
+                () -> servicio.cargar(DATOS.resolve("taller-coste-erroneo.xml"), Metodo.DOM));
 
         probarError("5. Añadir vehículo con ID ya existente", () -> {
             Vehiculo repetido = new Vehiculo(1, "9999-ZZZ", "Seat Ibiza", BigDecimal.TEN, 100);
             servicio.anadirVehiculo(TALLER_XML, repetido);
         });
 
-        probarError("6. Kilometraje negativo en actualización", () ->
-            servicio.actualizarKilometros(TALLER_XML, 1, -500));
+        probarError("6. Kilometraje negativo en actualización",
+                () -> servicio.actualizarKilometros(TALLER_XML, 1, -500));
 
         System.out.println(">> Todos los errores han sido gestionados limpiamente sin detener la aplicación.");
     }

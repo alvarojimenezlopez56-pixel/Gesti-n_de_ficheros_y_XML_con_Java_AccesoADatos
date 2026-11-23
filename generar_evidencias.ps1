@@ -1,4 +1,4 @@
-﻿# Generador de evidencias fotográficas para la práctica de Acceso a Datos (RA1)
+# Generador de evidencias fotográficas para la práctica de Acceso a Datos (RA1)
 # Alumno: Álvaro Jiménez López - Taller Mecánico PuntoJS
 Add-Type -AssemblyName System.Drawing
 

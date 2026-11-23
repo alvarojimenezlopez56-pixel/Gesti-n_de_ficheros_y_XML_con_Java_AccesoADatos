@@ -23,11 +23,14 @@ import java.util.List;
 import java.util.stream.Stream;
 
 /**
- * Demuestra distintas formas de acceso a ficheros (Criterio b):
+ * Demuestra distintas formas de acceso a ficheros:
  * <ul>
- *   <li><b>Texto secuencial:</b> BufferedReader, Files.readAllLines, Files.lines, CSV.</li>
- *   <li><b>Binario secuencial:</b> DataOutputStream / DataInputStream con registro de longitud fija.</li>
- *   <li><b>Binario aleatorio:</b> RandomAccessFile y cálculo de posición de salto con {@code seek()}.</li>
+ * <li><b>Texto secuencial:</b> BufferedReader, Files.readAllLines, Files.lines,
+ * CSV.</li>
+ * <li><b>Binario secuencial:</b> DataOutputStream / DataInputStream con
+ * registro de longitud fija.</li>
+ * <li><b>Binario aleatorio:</b> RandomAccessFile y cálculo de posición de salto
+ * con {@code seek()}.</li>
  * </ul>
  */
 public final class AccesoFicheros {
@@ -40,18 +43,24 @@ public final class AccesoFicheros {
 
     /**
      * Tamaño en bytes de cada registro binario:
-     * id (4) + matrícula (10*2=20) + modelo (30*2=60) + coste (8) + kilometros (4) = 96 bytes.
+     * id (4) + matrícula (10*2=20) + modelo (30*2=60) + coste (8) + kilometros (4)
+     * = 96 bytes.
      */
     public static final int TAM_REGISTRO = 4 + 2 * CARACTERES_MATRICULA + 2 * CARACTERES_MODELO + 8 + 4;
 
-    /** Desplazamiento en bytes del campo kilometros dentro de cada registro (últimos 4 bytes). */
+    /**
+     * Desplazamiento en bytes del campo kilometros dentro de cada registro (últimos
+     * 4 bytes).
+     */
     public static final int OFFSET_KILOMETROS = TAM_REGISTRO - 4;
 
-    // ================================================================ TEXTO SECUENCIAL
+    // ================================================================ TEXTO
+    // SECUENCIAL
 
     /**
      * Lee un fichero de texto línea por línea usando un BufferedReader.
-     * Ideal para ficheros grandes ya que solo mantiene una línea a la vez en memoria.
+     * Ideal para ficheros grandes ya que solo mantiene una línea a la vez en
+     * memoria.
      *
      * @param fichero ruta del fichero de texto
      * @return lista de líneas leídas
@@ -96,8 +105,9 @@ public final class AccesoFicheros {
      * Escribe líneas de texto en codificación UTF-8.
      *
      * @param fichero ruta destino
-     * @param lineas líneas a escribir
-     * @param anadir {@code true} para añadir al final (APPEND); {@code false} para sustituir
+     * @param lineas  líneas a escribir
+     * @param anadir  {@code true} para añadir al final (APPEND); {@code false} para
+     *                sustituir
      * @throws IOException si falla la escritura
      */
     public void escribirLineas(Path fichero, List<String> lineas, boolean anadir) throws IOException {
@@ -106,12 +116,14 @@ public final class AccesoFicheros {
     }
 
     /**
-     * Lee un fichero CSV de vehículos con delimitador ';' y cabecera {@code id;matricula;modelo;coste;kilometros}.
+     * Lee un fichero CSV de vehículos con delimitador ';' y cabecera
+     * {@code id;matricula;modelo;coste;kilometros}.
      *
      * @param fichero ruta del archivo CSV
      * @return lista de objetos {@link Vehiculo}
-     * @throws IOException si falla la lectura
-     * @throws IllegalArgumentException si alguna línea tiene un número erróneo de columnas o formato numérico inválido
+     * @throws IOException              si falla la lectura
+     * @throws IllegalArgumentException si alguna línea tiene un número erróneo de
+     *                                  columnas o formato numérico inválido
      */
     public List<Vehiculo> leerCsv(Path fichero) throws IOException {
         List<Vehiculo> vehiculos = new ArrayList<>();
@@ -123,7 +135,8 @@ public final class AccesoFicheros {
             }
             String[] campos = linea.split(";", -1);
             if (campos.length != 5) {
-                throw new IllegalArgumentException("Línea " + (i + 1) + ": se esperaban 5 columnas y hay " + campos.length);
+                throw new IllegalArgumentException(
+                        "Línea " + (i + 1) + ": se esperaban 5 columnas y hay " + campos.length);
             }
             try {
                 int id = Integer.parseInt(campos[0].trim());
@@ -139,12 +152,14 @@ public final class AccesoFicheros {
         return vehiculos;
     }
 
-    // ================================================================ BINARIO SECUENCIAL
+    // ================================================================ BINARIO
+    // SECUENCIAL
 
     /**
-     * Vuelca la lista de vehículos a un fichero binario secuencial con registros de longitud fija (96 bytes).
+     * Vuelca la lista de vehículos a un fichero binario secuencial con registros de
+     * longitud fija (96 bytes).
      *
-     * @param fichero ruta del fichero binario
+     * @param fichero   ruta del fichero binario
      * @param vehiculos lista de vehículos a escribir
      * @throws IOException si ocurre un fallo de escritura
      */
@@ -161,7 +176,8 @@ public final class AccesoFicheros {
     }
 
     /**
-     * Lee un fichero binario secuencial completo cargando los vehículos en una lista.
+     * Lee un fichero binario secuencial completo cargando los vehículos en una
+     * lista.
      *
      * @param fichero ruta del fichero binario
      * @return lista de objetos {@link Vehiculo} leídos
@@ -187,7 +203,8 @@ public final class AccesoFicheros {
         return resultado;
     }
 
-    // ================================================================ BINARIO DE ACCESO ALEATORIO
+    // ================================================================ BINARIO DE
+    // ACCESO ALEATORIO
 
     /**
      * Cuenta cuántos registros completos contiene un fichero binario.
@@ -201,10 +218,11 @@ public final class AccesoFicheros {
     }
 
     /**
-     * Lee un registro concreto en la posición {@code indice} sin necesidad de leer los anteriores.
+     * Lee un registro concreto en la posición {@code indice} sin necesidad de leer
+     * los anteriores.
      *
      * @param fichero ruta del fichero
-     * @param indice posición cero-indexada del registro
+     * @param indice  posición cero-indexada del registro
      * @return el objeto {@link Vehiculo} situado en esa posición
      * @throws IOException si ocurre un fallo al posicionar el puntero o leer
      */
@@ -223,10 +241,11 @@ public final class AccesoFicheros {
     }
 
     /**
-     * Modifica directamente en el disco el kilometraje de un vehículo mediante acceso aleatorio con {@code seek()}.
+     * Modifica directamente en el disco el kilometraje de un vehículo mediante
+     * acceso aleatorio con {@code seek()}.
      *
-     * @param fichero ruta del archivo binario
-     * @param indice posición del vehículo
+     * @param fichero  ruta del archivo binario
+     * @param indice   posición del vehículo
      * @param nuevosKm nuevo valor de kilometraje
      * @throws IOException si falla el acceso
      */
@@ -241,7 +260,8 @@ public final class AccesoFicheros {
         }
     }
 
-    // ================================================================ HELPERS LONGITUD FIJA
+    // ================================================================ HELPERS
+    // LONGITUD FIJA
 
     private static void escribirTextoFijo(DataOutput salida, String texto, int maxChars) throws IOException {
         String t = texto == null ? "" : texto;
@@ -265,7 +285,8 @@ public final class AccesoFicheros {
     private static void comprobarIndice(RandomAccessFile f, int indice) throws IOException {
         long total = f.length() / TAM_REGISTRO;
         if (indice < 0 || indice >= total) {
-            throw new IndexOutOfBoundsException("Índice " + indice + " fuera de rango (total registros: " + total + ")");
+            throw new IndexOutOfBoundsException(
+                    "Índice " + indice + " fuera de rango (total registros: " + total + ")");
         }
     }
 }
