@@ -6,7 +6,7 @@
     <xsl:template match="/taller">
         <html>
             <head>
-                <title>Taller Mecánico PuntoJS - Listado de Vehículos</title>
+                <title>Taller Mecánico - Listado de Vehículos</title>
                 <style>
                     body {
                         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -61,7 +61,7 @@
                 </style>
             </head>
             <body>
-                <h1>Taller Mecánico PuntoJS</h1>
+                <h1>Taller Mecánico</h1>
                 <p class="info">Estado de reparaciones a fecha <strong><xsl:value-of select="@fecha"/></strong> | Total vehículos: <strong><xsl:value-of select="count(vehiculo)"/></strong></p>
                 <table>
                     <thead>

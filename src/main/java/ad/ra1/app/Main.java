@@ -42,7 +42,7 @@ public class Main {
         while (!salir) {
             System.out.println();
             System.out.println("=========================================================");
-            System.out.println("   TALLER MECÁNICO PUNTOJS - ACCESO A DATOS (RA1)");
+            System.out.println("   TALLER MECÁNICO - ACCESO A DATOS (RA1)");
             System.out.println("   Alumno: Álvaro Jiménez López | Centro: IES Antonio Gala");
             System.out.println("=========================================================");
             System.out.println("1. Gestión de ficheros y directorios         (Criterio a)");
